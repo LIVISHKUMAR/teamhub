@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: teamhub
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/teamhub}
+    username: ${SPRING_DATASOURCE_USERNAME:teamhub_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:teamhub_dev_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+server:
+  port: 8080
+  error:
+    include-stacktrace: never
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:VGVhbUh1YlN1cGVyU2VjcmV0S2V5Rm9yRGV2ZWxvcG1lbnRPbmx5MTIzNDU2Nzg5MA==}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  seed:
+    enabled: ${APP_SEED_ENABLED:false}
+    admin-email: ${APP_SEED_ADMIN_EMAIL:admin@teamhub.local}
+    admin-password: ${APP_SEED_ADMIN_PASSWORD:}
+    user-email: ${APP_SEED_USER_EMAIL:alex@teamhub.local}
+    user-password: ${APP_SEED_USER_PASSWORD:}
+  ai:
+    provider: ollama
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      model: ${OLLAMA_MODEL:qwen2.5:1.5b}
+      timeout-seconds: ${OLLAMA_TIMEOUT_SECONDS:60}
+      temperature: ${OLLAMA_TEMPERATURE:0.2}
+      max-tokens: ${OLLAMA_MAX_TOKENS:512}
+      num-ctx: ${OLLAMA_NUM_CTX:2048}
+      num-threads: ${OLLAMA_NUM_THREADS:4}
+      keep-alive: ${OLLAMA_KEEP_ALIVE:10m}
